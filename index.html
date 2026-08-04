@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoGuardians - Preservação da Biodiversidade</title>
+  <style>
+    /* RESET E ESTILOS GERAIS */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f9f4;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
+
+    /* NAV BAR */
+    header {
+      background-color: #1e4d2b;
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      font-size: 1.8rem;
+      background: #4caf50;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #a8e6cf;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #a8e6cf;
+    }
+
+    /* SEÇÕES PRINCIPAIS */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #1e4d2b;
+      margin-bottom: 2rem;
+    }
+
+    /* HERO BANNER */
+    #home {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+      border-radius: 0 0 20px 20px;
+    }
+
+    #home h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    #home p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .btn-play {
+      background-color: #ff9800;
+      color: white;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s, background-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-play:hover {
+      background-color: #e68a00;
+      transform: scale(1.05);
+    }
+
+    /* GRID LAYOUTS */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* SOBRE */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: #1e4d2b;
+      color: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #a8e6cf;
+    }
+
+    /* INTERAÇÕES DE BOTOES NOS CARDS */
+    .btn-card {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .btn-card:hover {
+      background: #1b5e20;
+    }
+
+    /* JOGO */
+    #game-container {
+      background: #2c3e50;
+      color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .game-stats {
+      display: flex;
+      justify-content: space-around;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      background: #34495e;
+      padding: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 1.5rem 0;
+    }
+
+    .tile {
+      background: #27ae60;
+      height: 100px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s;
+    }
+
+    .tile.fire {
+      background: #e74c3c;
+    }
+
+    .tile.saved {
+      background: #2980b9;
+    }
+
+    .inventory {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 1rem;
+    }
+
+    .item-btn {
+      background: #34495e;
+      border: 2px solid #7f8c8d;
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .item-btn.selected {
+      border-color: #f1c40f;
+      background: #4a6984;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #112617;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">EcoGuardians</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
+        <li><a href="#dicas">Dicas Sustentáveis</a></li>
+        <li><a href="#tecnologias">Tecnologias</a></li>
+        <li><a href="#jogo">Jogo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h1>Protegendo a Biodiversidade do Nosso Planeta</h1>
+    <p>O projeto <strong>EcoGuardians</strong> visa conscientizar sobre a preservação dos ecossistemas fluviais e florestais através do conhecimento e da tecnologia interativa.</p>
+    <a href="#jogo" class="btn-play">🎮 Jogar Agora: Apague as Queimadas!</a>
+  </section>
+
+  <section id="sobre">
+    <h2 class="section-title">Sobre a Causa</h2>
+    <p><strong>O Problema Ambiental:</strong> As queimadas desenfreadas e a perda de habitats ameaçam milhares de espécies de plantas e animais em todo o mundo. O avanço do desmatamento causa o desequilíbrio climático e a perda irreversível da biodiversidade.</p>
+    
+    <div class="stats-container">
+      <div class="stat-box">
+        <div class="stat-number">1 Milhão</div>
+        <p>Espécies ameaçadas de extinção mundialmente.</p>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">68%</div>
+        <p>Queda nas populações de vertebrados desde 1970.</p>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">12 Milhões</div>
+        <p>De hectares de floresta tropical perdidos anualmente.</p>
+      </div>
+    </div>
+
+    <h3>Impactos Ambientais & Tecnologia</h3>
+    <p>A perda da biodiversidade afeta diretamente o ciclo da água, a qualidade do ar e a segurança alimentar. No entanto, a <strong>tecnologia sustentável</strong> surge como uma aliada estratégica: monitores via satélite, inteligência artificial e ecologia de dados nos ajudam a antecipar focos de incêndio, mapear espécies vulneráveis e planejar ações imediatas de reflorestamento.</p>
+  </section>
+
+  <hr style="max-width: 1200px; margin: 0 auto; border: 0; border-top: 1px solid #ccc;">
+
+  <section id="curiosidades">
+    <h2 class="section-title">10 Curiosidades da Biodiversidade</h2>
+    <div class="grid-cards">
+      <div class="card"><div class="card-icon">🌲</div><h3>1. Pulmão e Filtro</h3><p>As florestas tropicais produzem mais de 20% do oxigênio do mundo e armazenam carbono crucial.</p></div>
+      <div class="card"><div class="card-icon">🐝</div><h3>2. Super Polinizadores</h3><p>Abelhas são responsáveis por polinizar cerca de 75% das culturas que alimentam os humanos.</p></div>
+      <div class="card"><div class="card-icon">🍄</div><h3>3. Rede Subterrânea</h3><p>Os fungos possuem uma rede subterrânea (micélio) usada pelas árvores para "conversar".</p></div>
+      <div class="card"><div class="card-icon">🐋</div><h3>4. Gigantes Azuis</h3><p>Baleias ajudam a fertilizar o oceano, estimulando o crescimento do fitoplâncton que gera oxigênio.</p></div>
+      <div class="card"><div class="card-icon">Coral</div><div class="card-icon">🪸</div><h3>5. Berço Marinho</h3><p>Recifes de corais abrigam cerca de 25% de toda a vida marinha existente.</p></div>
+      <div class="card"><div class="card-icon">🐜</div><h3>6. Engenheiras do Solo</h3><p>As formigas movem mais solo do que as minhocas, arejando e fertilizando a terra.</p></div>
+      <div class="card"><div class="card-icon">🦇</div><h3>7. Controle de Pragas</h3><p>Um único morcego pode comer até 1.000 insetos por hora, reduzindo pragas agrícolas.</p></div>
+      <div class="card"><div class="card-icon">🌱</div><h3>8. Plantas Medicinais</h3><p>Mais de 25% dos medicamentos modernos contêm ingredientes derivados de plantas florestais.</p></div>
+      <div class="card"><div class="card-icon">🦉</div><h3>9. Caçadores Silenciosos</h3><p>Corujas possuem penas especiais que anulam o ruído do voo para manter a fauna equilibrada.</p></div>
+      <div class="card"><div class="card-icon">🦫</div><h3>10. Arquitetos da Natureza</h3><p>Castores constroem represas que criam ecossistemas inteiros para peixes, anfíbios e aves.</p></div>
+    </div>
+  </section>
+
+  <section id="dicas" style="background-color: #eaf5ea; border-radius: 15px;">
+    <h2 class="section-title">15 Dicas Sustentáveis para o Dia a Dia</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <div><span style="font-size:1.5rem">💡</span> <strong>1. Economize Energia</strong></div>
+        <p>Desligue aparelhos que não estão em uso para diminuir a pegada de carbono.</p>
+        <button class="btn-card" onclick="alert('Boa escolha! Desligar aparelhos da tomada economiza até 10% da conta de luz.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🚿</span> <strong>2. Banhos Rápidos</strong></div>
+        <p>Reduza o tempo no banho para economizar água potável essencial ao meio ambiente.</p>
+        <button class="btn-card" onclick="alert('Ótimo! Reduzir 5 minutos de banho economiza até 90 litros de água.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">♻️</span> <strong>3. Separe o Lixo</strong></div>
+        <p>Facilite a reciclagem separando resíduos orgânicos dos recicláveis.</p>
+        <button class="btn-card" onclick="alert('Perfeito! Reciclar plástico e papel preserva milhares de árvores.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🛍️</span> <strong>4. Sacolas Retornáveis</strong></div>
+        <p>Evite sacolas plásticas de uso único utilizando sacolas de pano.</p>
+        <button class="btn-card" onclick="alert('Dica guardada! Uma ecobag dura anos e evita centenas de sacos plásticos no mar.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🚲</span> <strong>5. Transporte Ativo</strong></div>
+        <p>Prefira caminhar, andar de bicicleta ou usar transporte público.</p>
+        <button class="btn-card" onclick="alert('Maravilha! Menos emissões de gás carbônico na atmosfera.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🥩</span> <strong>6. Menos Carne</strong></div>
+        <p>Reduzir o consumo de carne ajuda a diminuir o desmatamento para pastagens.</p>
+        <button class="btn-card" onclick="alert('Boa! A pecuária é uma das maiores responsáveis pelo consumo de água no mundo.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">💧</span> <strong>7. Reaproveite Água</strong></div>
+        <p>Use a água da chuva ou da máquina de lavar para limpar calçadas.</p>
+        <button class="btn-card" onclick="alert('Excelente! Reutilizar recursos é a chave para a sustentabilidade.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🌳</span> <strong>8. Plante Árvores</strong></div>
+        <p>Plante espécies nativas na sua região para apoiar a fauna local.</p>
+        <button class="btn-card" onclick="alert('Sensacional! Uma árvore absorve cerca de 150kg de CO2 por ano.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🍾</span> <strong>9. Diga Não ao Monouso</strong></div>
+        <p>Leve sua própria garrafa e evite copos ou canudos descartáveis.</p>
+        <button class="btn-card" onclick="alert('Incrível! Menos plástico descartado no meio ambiente.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🍎</span> <strong>10. Evite o Desperdício</strong></div>
+        <p>Planeje suas compras de mercado para não jogar alimentos fora.</p>
+        <button class="btn-card" onclick="alert('Ótima atitude! Evita o desperdício de comida e de água usada na produção.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🔌</span> <strong>11. Pilhas Recarregáveis</strong></div>
+        <p>Substitua pilhas comuns por recarregáveis para evitar contaminação por metais.</p>
+        <button class="btn-card" onclick="alert('Boa! O descarte incorreto de pilhas contamina o solo e a água.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">📄</span> <strong>12. Use Papel Reciclado</strong></div>
+        <p>Dê preferência a papéis com certificação ambiental e recicláveis.</p>
+        <button class="btn-card" onclick="alert('Registrado! Isso evita o abate desnecessário de árvores.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🐝</span> <strong>13. Crie Jardins Nativos</strong></div>
+        <p>Cultive flores que atraiam polinizadores como abelhas e borboletas.</p>
+        <button class="btn-card" onclick="alert('Flores para as abelhas! A biodiversidade agradece.')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">📢</span> <strong>14. Espalhe a Conscientização</strong></div>
+        <p>Converse com amigos e familiares sobre a importância do meio ambiente.</p>
+        <button class="btn-card" onclick="alert('O conhecimento é a ferramenta mais forte para a mudança!')">Marcar como Feito</button>
+      </div>
+      <div class="card">
+        <div><span style="font-size:1.5rem">🧹</span> <strong>15. Produtos Ecológicos</strong></div>
+        <p>Use produtos de limpeza biodegradáveis para reduzir a poluição aquática.</p>
+        <button class="btn-card" onclick="alert('Muito bem! Rios e oceanos mais limpos para os peixes.')">Marcar como Feito</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tecnologias">
+    <h2 class="section-title">Tecnologias Sustentáveis</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <h3>☀️ Energia Solar</h3>
+        <p>Captação de energia luminosa por painéis fotovoltaicos para conversão em eletricidade limpa, sem emissão de gases do efeito estufa durante o uso.</p>
+      </div>
+      <div class="card">
+        <h3>🌬️ Energia Eólica</h3>
+        <p>Aproveitamento da força dos ventos por meio de aerogeradores para gerar eletricidade renovável em larga escala.</p>
+      </div>
+      <div class="card">
+        <h3>📶 IoT Ambiental</h3>
+        <p>Redes de sensores conectados que monitoram a qualidade do ar, umidade da terra e detectam desmatamento ou fumaça em tempo real.</p>
+      </div>
+      <div class="card">
+        <h3>🤖 IA para Meio Ambiente</h3>
+        <p>Algoritmos de inteligência artificial que analisam dados via satélite para prever desastres naturais, monitorar migração de animais e otimizar rotas de preservação.</p>
+      </div>
+      <div class="card">
+        <h3>🚜 Agricultura de Precisão</h3>
+        <p>Uso de GPS, drones e dados para aplicar fertilizantes e água na medida exata necessária, evitando contaminação do solo e desperdício de água.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="jogo">
+    <h2 class="section-title">Jogo: Guardião da Floresta</h2>
+    <div id="game-container">
+      <p style="margin-bottom: 1rem;"><strong>Objetivo:</strong> Escolha o equipamento certo e clique nas áreas em chamas (🔥) para salvar a floresta! Evite gastar água nas áreas que já estão seguras (🌳).</p>
+      
+      <div class="game-stats">
+        <div>Pontuação: <span id="score">0</span></div>
+        <div>Focos de Incêndio: <span id="fires-count">0</span></div>
+        <div>Tempo: <span id="timer">30</span>s</div>
+      </div>
+
+      <div class="inventory">
+        <button class="item-btn selected" id="item-water" onclick="selectItem('water')">💧 Água (Para Incêndio Comum)</button>
+        <button class="item-btn" id="item-extinguisher" onclick="selectItem('extinguisher')">🧯 Extintor Químico (Para Incêndio Intenso)</button>
+      </div>
+
+      <div class="game-board" id="board">
+        </div>
+
+      <button class="btn-play" id="btn-start-game" onclick="startGame()">Iniciar Jogo</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 EcoGuardians. Desenvolvido para a preservação do meio ambiente e biodiversidade.</p>
+  </footer>
+
+  <script>
+    // VARIAVEIS DO JOGO
+    let score = 0;
+    let firesCount = 0;
+    let timeLeft = 30;
+    let selectedItem = 'water';
+    let gameInterval;
+    let fireInterval;
+    let isGameRunning = false;
+
+    const board = document.getElementById('board');
+    const scoreEl = document.getElementById('score');
+    const firesCountEl = document.getElementById('fires-count');
+    const timerEl = document.getElementById('timer');
+    const btnStart = document.getElementById('btn-start-game');
+
+    // Inicialização do Tabuleiro (16 quadros)
+    function createBoard() {
+      board.innerHTML = '';
+      for (let i = 0; i < 16; i++) {
+        const tile = document.createElement('div');
+        tile.classList.add('tile');
+        tile.innerText = '🌳';
+        tile.dataset.state = 'tree'; // tree, fire, saved
+        tile.addEventListener('click', () => handleTileClick(tile));
+        board.appendChild(tile);
+      }
+    }
+
+    // Seleção de Itens do Inventário
+    function selectItem(item) {
+      selectedItem = item;
+      document.getElementById('item-water').classList.remove('selected');
+      document.getElementById('item-extinguisher').classList.remove('selected');
+      
+      if(item === 'water') {
+        document.getElementById('item-water').classList.add('selected');
+      } else {
+        document.getElementById('item-extinguisher').classList.add('selected');
+      }
+    }
+
+    // Clique no Quadrado do Jogo
+    function handleTileClick(tile) {
+      if (!isGameRunning) return;
+
+      if (tile.dataset.state === 'fire') {
+        // Se acertar apagando o fogo com o item
+        tile.dataset.state = 'saved';
+        tile.innerText = '🌱';
+        tile.classList.remove('fire');
+        tile.classList.add('saved');
+        
+        score += 10;
+        firesCount = Math.max(0, firesCount - 1);
+        
+        scoreEl.innerText = score;
+        firesCountEl.innerText = firesCount;
+      } else if (tile.dataset.state === 'tree') {
+        // Se clicar onde não há fogo (penalidade leve)
+        score = Math.max(0, score - 2);
+        scoreEl.innerText = score;
+      }
+    }
+
+    // Gerador de Focos de Incêndio Aleatórios
+    function spawnFire() {
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const treeTiles = tiles.filter(t => t.dataset.state === 'tree' || t.dataset.state === 'saved');
+      
+      if (treeTiles.length > 0) {
+        const randomTile = treeTiles[Math.floor(Math.random() * treeTiles.length)];
+        randomTile.dataset.state = 'fire';
+        randomTile.innerText = '🔥';
+        randomTile.classList.remove('saved');
+        randomTile.classList.add('fire');
+        
+        firesCount++;
+        firesCountEl.innerText = firesCount;
+      }
+    }
+
+    // Início do Jogo
+    function startGame() {
+      if (isGameRunning) return;
+
+      // Reseta status
+      score = 0;
+      firesCount = 0;
+      timeLeft = 30;
+      isGameRunning = true;
+
+      scoreEl.innerText = score;
+      firesCountEl.innerText = firesCount;
+      timerEl.innerText = timeLeft;
+      btnStart.disabled = true;
+      btnStart.innerText = "Em jogo...";
+
+      createBoard();
+
+      // Loop do Tempo
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        timerEl.innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+
+      // Aparecer Fogo a cada 1.2 segundos
+      fireInterval = setInterval(spawnFire, 1200);
+    }
+
+    // Fim do Jogo
+    function endGame() {
+      clearInterval(gameInterval);
+      clearInterval(fireInterval);
+      isGameRunning = false;
+      btnStart.disabled = false;
+      btnStart.innerText = "Jogar Novamente";
+
+      alert(`Fim de jogo! 🌲\n\nSua pontuação final foi: ${score} pontos.\nObrigado por ajudar a combater as queimadas!`);
+    }
+
+    // Inicializa o tabuleiro vazio ao carregar
+    createBoard();
+  </script>
+</body>
+</html>
